@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranger Remote</title>
+
+<style>
+body {
+    background: #eeeeee;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 20px;
+}
+
+header {
+    background: #dddddd;
+    border: 1px solid #999999;
+    padding: 10px;
+}
+
+h1 {
+    font-size: 23px;
+    margin: 0;
+}
+
+nav {
+    background: #e5e5e5;
+    border: 1px solid #999999;
+    padding: 9px;
+    margin-top: 8px;
+}
+
+nav a {
+    margin-right: 18px;
+}
+
+a {
+    color: #0000cc;
+}
+
+main {
+    max-width: 850px;
+    margin: 15px auto;
+}
+
+section {
+    background: #ffffff;
+    border: 1px solid #999999;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 17px;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 6px;
+}
+
+.status {
+    font-weight: bold;
+    color: #990000;
+}
+
+button {
+    background: #eeeeee;
+    border: 1px solid #777777;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+button:active {
+    background: #cccccc;
+}
+
+footer {
+    border-top: 1px solid #999999;
+    padding-top: 8px;
+    color: #555555;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Ranger Remote</h1>
+    <p>Interface de contrôle distant</p>
+</header>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#bureau">Bureau distant</a>
+    <a href="#commandes">Commandes</a>
+    <a href="#informations">Informations</a>
+</nav>
+
+<main>
+
+<section id="accueil">
+    <h2>Tableau de bord</h2>
+
+    <p>Ordinateur :
+        <strong>Toshiba Satellite L750D</strong>
+    </p>
+
+    <p>Système : Linux Mint 21.3</p>
+
+    <p>État de connexion :
+        <span class="status">Hors connexion</span>
+    </p>
+
+    <p>Version de Ranger Remote : 0.1</p>
+</section>
+
+<section id="bureau">
+    <h2>Bureau distant</h2>
+
+    <p>Affichage du bureau Linux Mint.</p>
+
+    <div style="
+        background:#222222;
+        color:white;
+        height:250px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+    ">
+        Bureau non connecté
+    </div>
+
+    <p>
+        <button disabled>Se connecter</button>
+    </p>
+
+    <small>La connexion distante sera ajoutée dans une prochaine version.</small>
+</section>
+
+<section id="commandes">
+    <h2>Commandes</h2>
+
+    <p>Commandes disponibles :</p>
+
+    <button disabled>Actualiser les informations</button>
+    <button disabled>État du système</button>
+    <button disabled>Éteindre le PC</button>
+
+    <p><small>Les commandes seront activées après la création du relais Linux sécurisé.</small></p>
+</section>
+
+<section id="informations">
+    <h2>Informations système</h2>
+
+    <p>Processeur : Non renseigné</p>
+    <p>Mémoire vive : Non renseignée</p>
+    <p>Adresse réseau : Non renseignée</p>
+    <p>Dernière synchronisation : Jamais</p>
+</section>
+
+</main>
+
+<footer>
+    Ranger Remote V0.1 — Projet personnel
+</footer>
+
+</body>
+</html>
