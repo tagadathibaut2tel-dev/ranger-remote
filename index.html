@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,163 +10,210 @@
 <style>
 body {
     background: #eeeeee;
-    color: #000000;
+    color: black;
     font-family: Arial, sans-serif;
     font-size: 14px;
     margin: 20px;
 }
-
-header {
-    background: #dddddd;
-    border: 1px solid #999999;
-    padding: 10px;
-}
-
-h1 {
-    font-size: 23px;
-    margin: 0;
-}
-
-nav {
-    background: #e5e5e5;
-    border: 1px solid #999999;
-    padding: 9px;
-    margin-top: 8px;
-}
-
-nav a {
-    margin-right: 18px;
-}
-
-a {
-    color: #0000cc;
-}
-
-main {
-    max-width: 850px;
-    margin: 15px auto;
-}
-
-section {
-    background: #ffffff;
-    border: 1px solid #999999;
+header, nav, section {
+    border: 1px solid #999;
     padding: 12px;
     margin-bottom: 12px;
+    background: white;
 }
-
+header, nav { background: #ddd; }
+h1 { font-size: 23px; margin: 0; }
 h2 {
     font-size: 17px;
-    border-bottom: 1px solid #cccccc;
+    border-bottom: 1px solid #ccc;
     padding-bottom: 6px;
 }
-
-.status {
-    font-weight: bold;
-    color: #990000;
-}
-
+a { color: #00c; margin-right: 15px; }
+main { max-width: 850px; margin: auto; }
+input { padding: 6px; margin: 4px 0; max-width: 95%; }
 button {
-    background: #eeeeee;
-    border: 1px solid #777777;
-    padding: 5px 12px;
+    padding: 6px 12px;
+    margin: 4px;
     cursor: pointer;
 }
-
-button:active {
-    background: #cccccc;
-}
-
-footer {
-    border-top: 1px solid #999999;
-    padding-top: 8px;
-    color: #555555;
-    font-size: 12px;
-}
+.status { font-weight: bold; }
+footer { font-size: 12px; color: #555; }
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Ranger Remote</h1>
-    <p>Interface de contrôle distant</p>
+<h1>Ranger Remote</h1>
+<p>Interface de contrôle distant</p>
 </header>
 
 <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#bureau">Bureau distant</a>
-    <a href="#commandes">Commandes</a>
-    <a href="#informations">Informations</a>
+<a href="#accueil">Accueil</a>
+<a href="#connexion">Connexion</a>
+<a href="#bureau">Bureau distant</a>
+<a href="#commandes">Commandes</a>
 </nav>
 
 <main>
 
 <section id="accueil">
-    <h2>Tableau de bord</h2>
+<h2>Tableau de bord</h2>
+<p>Ordinateur : <b>Toshiba Satellite L750D</b></p>
+<p>Système : Linux Mint 21.3</p>
+<p>Firebase : <span id="firebaseStatus">Initialisation...</span></p>
+<p>Utilisateur : <span id="userStatus">Non connecté</span></p>
+</section>
 
-    <p>Ordinateur :
-        <strong>Toshiba Satellite L750D</strong>
-    </p>
+<section id="connexion">
+<h2>Authentification</h2>
 
-    <p>Système : Linux Mint 21.3</p>
+<p>Adresse e-mail :</p>
+<input id="email" type="email" autocomplete="username">
 
-    <p>État de connexion :
-        <span class="status">Hors connexion</span>
-    </p>
+<p>Mot de passe :</p>
+<input id="password" type="password"
+autocomplete="current-password">
 
-    <p>Version de Ranger Remote : 0.1</p>
+<br>
+<button id="loginButton">Connexion</button>
+<button id="logoutButton" disabled>Déconnexion</button>
+
+<p id="authMessage">En attente...</p>
+</section>
+
+<section>
+<h2>Test de la base de données</h2>
+
+<button id="testButton" disabled>Tester Firebase</button>
+
+<p id="databaseStatus">Non testé</p>
+<p id="lastTest">Dernier test : jamais</p>
 </section>
 
 <section id="bureau">
-    <h2>Bureau distant</h2>
-
-    <p>Affichage du bureau Linux Mint.</p>
-
-    <div style="
-        background:#222222;
-        color:white;
-        height:250px;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        text-align:center;
-    ">
-        Bureau non connecté
-    </div>
-
-    <p>
-        <button disabled>Se connecter</button>
-    </p>
-
-    <small>La connexion distante sera ajoutée dans une prochaine version.</small>
+<h2>Bureau distant</h2>
+<div style="background:#222;color:white;height:220px;
+display:flex;align-items:center;justify-content:center">
+Bureau Linux non connecté
+</div>
+<p>Le relais Linux sera ajouté ultérieurement.</p>
 </section>
 
 <section id="commandes">
-    <h2>Commandes</h2>
-
-    <p>Commandes disponibles :</p>
-
-    <button disabled>Actualiser les informations</button>
-    <button disabled>État du système</button>
-    <button disabled>Éteindre le PC</button>
-
-    <p><small>Les commandes seront activées après la création du relais Linux sécurisé.</small></p>
-</section>
-
-<section id="informations">
-    <h2>Informations système</h2>
-
-    <p>Processeur : Non renseigné</p>
-    <p>Mémoire vive : Non renseignée</p>
-    <p>Adresse réseau : Non renseignée</p>
-    <p>Dernière synchronisation : Jamais</p>
+<h2>Commandes</h2>
+<button disabled>État du système</button>
+<button disabled>Actualiser</button>
+<button disabled>Éteindre le PC</button>
+<p>Commandes désactivées en V0.2.</p>
 </section>
 
 </main>
 
 <footer>
-    Ranger Remote V0.1 — Projet personnel
+Ranger Remote V0.2 — Projet personnel
 </footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    set,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCOiCD_GJg4f1H5FLQmkZ_-EWhJPJ_6Zu0",
+    authDomain: "ranger-remote.firebaseapp.com",
+    databaseURL: "https://ranger-remote-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "ranger-remote",
+    storageBucket: "ranger-remote.firebasestorage.app",
+    messagingSenderId: "89607276996",
+    appId: "1:89607276996:web:2206f2f46736872336bc91"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+
+$("firebaseStatus").textContent = "Initialisé";
+
+onAuthStateChanged(auth, user => {
+    if (user) {
+        $("userStatus").textContent = "Connecté";
+        $("authMessage").textContent = "Connexion réussie.";
+        $("loginButton").disabled = true;
+        $("logoutButton").disabled = false;
+        $("testButton").disabled = false;
+    } else {
+        $("userStatus").textContent = "Non connecté";
+        $("authMessage").textContent = "Veuillez vous connecter.";
+        $("loginButton").disabled = false;
+        $("logoutButton").disabled = true;
+        $("testButton").disabled = true;
+    }
+});
+
+$("loginButton").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        $("password").value = "";
+    } catch (error) {
+        $("authMessage").textContent =
+            "Erreur : " + error.message;
+    }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+    try {
+        await signOut(auth);
+    } catch (error) {
+        $("authMessage").textContent =
+            "Erreur : " + error.message;
+    }
+});
+
+$("testButton").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
+
+    $("databaseStatus").textContent = "Test en cours...";
+
+    try {
+        await set(
+            ref(db, "rangerRemote/diagnostics/webTest"),
+            {
+                lastConnection: serverTimestamp(),
+                result: "OK"
+            }
+        );
+
+        $("databaseStatus").textContent =
+            "Connexion à Firebase réussie !";
+
+        $("lastTest").textContent =
+            "Dernier test : " + new Date().toLocaleString();
+
+    } catch (error) {
+        $("databaseStatus").textContent =
+            "Erreur : " + error.message;
+    }
+});
+</script>
 
 </body>
 </html>
